@@ -89,6 +89,7 @@
   .giris-dugme { justify-content: center; width: 100%; padding: 14px; font-size: 15px; margin-top: 4px; }
   .giris-ileti.hata { background: #fdecec; color: #b42318; }
   .giris-dugme:disabled { opacity: .7; cursor: wait; }
+  .giris-ikinci { background: var(--beyaz); color: var(--mor); border: 1px solid var(--cizgi); }
   .uyg-cerceve { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; background: #fff; z-index: 100; visibility: hidden; pointer-events: none; }
   body.uygulama-acik { overflow: hidden; }
   body.uygulama-acik .uyg-cerceve { visibility: visible; pointer-events: auto; }
@@ -237,7 +238,7 @@
       <a href="#surec">Üretim Süreci</a>
       <a href="#iletisim">İletişim</a>
     </nav>
-    <a class="dugme dugme-koyu" href="giris/">Uygulama Girişi</a>
+    <a class="dugme dugme-koyu" href="#giris">Giriş</a>
   </div>
 </header>
 
@@ -262,11 +263,12 @@
         <img class="giris-logo" src="gorseller/logo_png.png" alt="Boran Eşarp">
         <div class="giris-baslik">
           <span class="ust-yazi">Uygulama Girişi</span>
-          <h2>Üretim Takip Sistemi</h2>
-          <p>Personel, müşteri ve tasarımcılar e-posta ve şifreleriyle giriş yapar.</p>
+          <h2>Boran Eşarp Sistemleri</h2>
+          <p>Personel Boran Portal'dan tek şifreyle bütün uygulamalara geçer. Müşteri ve tasarımcılar Üretim Takip'e girer.</p>
         </div>
-        <a class="dugme dugme-koyu giris-dugme" href="giris/">Giriş Yap →</a>
-        <div class="giris-alt">Hesabınız yok mu? Giriş ekranından <a href="giris/">kaydolun</a></div>
+        <a class="dugme dugme-koyu giris-dugme" href="portal/">Personel Girişi (Boran Portal) →</a>
+        <a class="dugme giris-dugme giris-ikinci" href="giris/">Müşteri / Tasarımcı Girişi</a>
+        <div class="giris-alt">Hesabınız yok mu? Personel <a href="portal/">portaldan</a>, müşteriler <a href="giris/">giriş ekranından</a> kaydolur.</div>
       </div>
     </div>
   </div>
