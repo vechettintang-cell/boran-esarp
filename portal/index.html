@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/portal-icon-192.png">
 <link rel="manifest" href="/portal.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,32 +20,54 @@
 <link rel="preconnect" href="https://script.google.com" crossorigin>
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="dns-prefetch" href="https://n-script.googleusercontent.com">
-<link rel="preload" as="image" href="/gorseller/logo_siyah.png">
+<link rel="preload" as="image" href="/gorseller/portal_isaret.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; display: block; background: transparent; }
   /* Açılış ekranı: uygulama Google'da hazırlanırken görünür */
-  #acilis { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
-            background: #fff;
-            color: #15151a; font: 500 14px -apple-system, system-ui, sans-serif; transition: opacity .45s ease; }
+  #acilis { position: fixed; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: opacity .5s ease;
+            background: radial-gradient(1100px 600px at 15% -10%, #f6f2fb, transparent 60%), radial-gradient(900px 600px at 110% 110%, #f6f2fb, transparent 60%), #fff;
+            font: 15px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #2b2635; }
   #acilis.gizle { opacity: 0; pointer-events: none; }
-  /* Beyaz zemin, siyah logo + üzerinde ilerleyen ışık (ışık yalnızca logonun çizgisinde görünür) */
-  .logo { position: relative; width: 150px; height: 150px; }
-  .logo img { width: 100%; height: 100%; display: block; opacity: .92; }
-  .logo .isik { position: absolute; inset: 0;
-    -webkit-mask: url(/gorseller/logo_siyah.png) center / contain no-repeat; mask: url(/gorseller/logo_siyah.png) center / contain no-repeat;
-    background: linear-gradient(105deg, transparent 0%, transparent 38%, rgba(184,146,74,.9) 47%, #e9d9a6 50%, rgba(184,146,74,.9) 53%, transparent 62%, transparent 100%);
-    background-size: 300% 100%; animation: isik 1.6s ease-in-out infinite; }
-  @keyframes isik { 0% { background-position: 100% 0; } 100% { background-position: 0% 0; } }
-  .oran { font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 300; letter-spacing: .06em; color: #15151a; min-width: 4ch; text-align: center; }
-  .alt { font-size: 11px; letter-spacing: .32em; color: rgba(21,21,26,.5); margin-top: -14px; }
+  /* Portalın kendi açılışı: madalyon içinde iğne-iplik B, dolan mor halka, BORAN / EŞARP, yüzde */
+  .iplikler { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .55; }
+  .iplikler path { fill: none; stroke: #b9a3d9; stroke-width: 1; stroke-dasharray: 6 9; animation: iplikAk 60s linear infinite; }
+  .iplikler path:nth-child(2) { stroke-dasharray: 2 7; animation-duration: 90s; opacity: .7; }
+  @keyframes iplikAk { to { stroke-dashoffset: -1500; } }
+  .sahne { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .logo-kap { position: relative; width: 200px; height: 200px; display: grid; place-items: center; transform: scale(1.22); margin-bottom: 18px; }
+  .logo-kap::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: #fff;
+                      box-shadow: 0 16px 44px rgba(79,58,120,.14), inset 0 0 0 1px #e7e1ef; transition: box-shadow .6s; }
+  .isaret { position: relative; width: 128px; height: 128px; background: linear-gradient(150deg, #7a5aa8 0%, #3d2f5c 70%);
+            -webkit-mask: url(/gorseller/portal_isaret.png) center / contain no-repeat; mask: url(/gorseller/portal_isaret.png) center / contain no-repeat;
+            animation: dikis .9s ease-in-out infinite; transition: transform .6s, filter .6s; }
+  @keyframes dikis { 0%, 100% { transform: translate(0, 0) rotate(0); } 35% { transform: translate(-4px, 6px) rotate(-3deg); } 60% { transform: translate(2px, -3px) rotate(1.5deg); } }
+  .halka { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .halka circle { fill: none; stroke-width: 3; }
+  .halka .iz { stroke: #e7e1ef; }
+  .halka .dolu { stroke: url(#halkaRenk); stroke-linecap: round; stroke-dasharray: 597; stroke-dashoffset: 597; }
+  .kelime .boran { display: block; color: #3d2f5c; font: 600 40px/1 "Cormorant Garamond", Georgia, serif; letter-spacing: 14px; margin-right: -14px; margin-top: 24px; }
+  .kelime .esarp { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; color: #7a5aa8; font: 500 12px/1 Inter, sans-serif; letter-spacing: 6px; }
+  .kelime .esarp::before, .kelime .esarp::after { content: ""; width: 54px; height: 1px; background: currentColor; opacity: .6; }
+  .yuzde { color: #3d2f5c; font: 600 46px/1 "Cormorant Garamond", Georgia, serif; font-variant-numeric: tabular-nums; margin-top: 40px; }
+  .yuzde small { font-size: .55em; color: #7a5aa8; margin-right: 2px; }
+  .durum { color: #6f6880; font-size: 14px; margin-top: 8px; }
+  #acilis.tamam .isaret { animation: none; transform: scale(1.12); filter: drop-shadow(0 0 14px rgba(122,90,168,.55)); }
+  #acilis.tamam .logo-kap::before { box-shadow: 0 0 0 6px rgba(185,163,217,.35), 0 18px 50px rgba(122,90,168,.35); }
 </style>
 </head>
 <body>
 <div id="acilis" role="status" aria-live="polite">
-  <div class="logo"><img src="/gorseller/logo_siyah.png" alt="Boran Eşarp"><div class="isik"></div></div>
-  <div class="oran" id="oran">%0</div>
-  <div class="alt">BORAN PORTAL</div>
+  <svg class="iplikler" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"><path d="M-50 620 C 200 420, 380 760, 620 560 S 1000 260, 1260 420"/><path d="M-50 180 C 240 320, 420 40, 700 200 S 1050 520, 1260 300"/></svg>
+  <div class="sahne">
+    <div class="logo-kap"><svg class="halka" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="halkaRenk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a3d9"/><stop offset="1" stop-color="#4f3a78"/></linearGradient></defs><circle class="iz" cx="100" cy="100" r="95"/><circle class="dolu" id="halkaDolu" cx="100" cy="100" r="95"/></svg><div class="isaret" role="img" aria-label="Boran Eşarp"></div></div>
+    <div class="kelime" aria-hidden="true"><span class="boran">BORAN</span><span class="esarp">EŞARP</span></div>
+    <div class="yuzde"><small>%</small><span id="oran">0</span></div>
+    <div class="durum">Portal açılıyor</div>
+  </div>
 </div>
 <!-- Uygulamanın kendisi ve verisi Google'da (Apps Script + Google Tablo) kalır; bu sayfa giriş ekranıyla birlikte onu tam ekran gösterir. -->
 <iframe id="uygulama" title="Boran Portal" allow="clipboard-read; clipboard-write; camera; fullscreen; web-share" allowfullscreen></iframe>
@@ -59,7 +81,8 @@
   // uygulama gerçekten hazır olunca %100 olur.
   var basla = Date.now(), bitti = false, tahmin = 4000;
   try { tahmin = Math.min(15000, Math.max(1500, +localStorage.getItem('boranAcilisMs') || 4000)); } catch (e) {}
-  function goster(o) { oranYazi.textContent = '%' + Math.round(o); }
+  var halkaDolu = document.getElementById('halkaDolu');
+  function goster(o) { oranYazi.textContent = Math.round(o); halkaDolu.style.strokeDashoffset = 597 * (1 - o / 100); }
   (function adim() {
     if (bitti) return;
     var t = (Date.now() - basla) / tahmin;            // 1 = beklenen süre
@@ -67,9 +90,9 @@
     requestAnimationFrame(adim);
   })();
   function ac() {
-    if (bitti) return; bitti = true; goster(100);
+    if (bitti) return; bitti = true; goster(100); acilis.classList.add('tamam');
     try { localStorage.setItem('boranAcilisMs', String(Date.now() - basla)); } catch (e) {}
-    setTimeout(function () { acilis.classList.add('gizle'); setTimeout(function () { acilis.style.display = 'none'; }, 500); }, 250);
+    setTimeout(function () { acilis.classList.add('gizle'); setTimeout(function () { acilis.style.display = 'none'; }, 500); }, 450);
   }
   cerceve.addEventListener('load', function () { setTimeout(ac, 150); });
   setTimeout(ac, 25000); // her ihtimale karşı: 25 sn sonra açılış ekranı kalkar
