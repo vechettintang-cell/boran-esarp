@@ -94,7 +94,7 @@
   function ac() {
     if (bitti) return; bitti = true;
     try { localStorage.setItem('boranAcilisMs', String(Date.now() - basla)); } catch (e) {}
-    setTimeout(function () { acilis.classList.add('gizle'); setTimeout(function () { acilis.style.display = 'none'; }, 500); }, 0);
+    setTimeout(function () { acilis.classList.add('gizle'); setTimeout(function () { acilis.style.display = 'none'; }, 500); }, 1500); /* Google'ın iç sayfası çizilene kadar logo dursun (beyaz boşluk kalmasın) */
   }
   cerceve.addEventListener('load', function () { setTimeout(ac, 150); });
   setTimeout(ac, 25000); // her ihtimale karşı: 25 sn sonra açılış ekranı kalkar
